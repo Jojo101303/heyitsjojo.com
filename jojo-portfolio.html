@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JO.JO — Designer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Anton&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #e8e4d9;
+      --blue: #2d7dd2;
+      --dark: #1a1a1a;
+      --muted: #8a8680;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: var(--cream);
+      color: var(--dark);
+      font-family: 'Anton', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr auto auto;
+      padding: 32px 36px 28px;
+    }
+
+    /* ── TOP ROW ── */
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      opacity: 0;
+      animation: fadeIn 0.5s 0.05s forwards;
+    }
+
+    .top-left {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .top-left span {
+      font-size: clamp(12px, 2vw, 15px);
+      letter-spacing: 0.06em;
+    }
+
+    .top-right {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .top-right span {
+      font-size: clamp(12px, 2vw, 15px);
+      letter-spacing: 0.06em;
+    }
+
+    .muted { color: var(--muted); }
+
+    /* ── CENTER ── */
+    .center {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ticker-wrap {
+      position: absolute;
+      width: 100%;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .ticker {
+      display: flex;
+      white-space: nowrap;
+      animation: scroll 20s linear infinite;
+    }
+
+    .ticker span {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(26px, 5.5vw, 52px);
+      color: var(--dark);
+      opacity: 0.18;
+      letter-spacing: 0.01em;
+      padding-right: 48px;
+    }
+
+    @keyframes scroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    .name-block {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      opacity: 0;
+      animation: fadeIn 0.7s 0.25s forwards;
+    }
+
+    .name-main {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(90px, 20vw, 168px);
+      line-height: 0.88;
+      letter-spacing: -0.01em;
+      color: var(--blue);
+      display: block;
+    }
+
+    /* ── CARDS ── */
+    .cards-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      opacity: 0;
+      animation: fadeIn 0.6s 0.45s forwards;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px 18px 14px;
+      border: 1px solid rgba(26,26,26,0.2);
+      text-decoration: none;
+      color: var(--dark);
+      min-height: 100px;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .card:hover {
+      background: rgba(45,125,210,0.06);
+      border-color: var(--blue);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .card-label {
+      font-size: 8.5px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .card-arrow {
+      font-size: 15px;
+      color: var(--muted);
+      transition: color 0.2s, transform 0.2s;
+      line-height: 1;
+    }
+    .card:hover .card-arrow { color: var(--blue); transform: translate(2px, -2px); }
+
+    .card-title {
+      font-size: clamp(16px, 3vw, 24px);
+      letter-spacing: 0.04em;
+      line-height: 1;
+      margin-top: 12px;
+    }
+
+    .card-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+      font-weight: 300;
+    }
+
+    /* ── BOTTOM ── */
+    .bottom {
+      margin-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      opacity: 0;
+      animation: fadeIn 0.5s 0.6s forwards;
+    }
+
+    .bottom-left {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(14px, 2.5vw, 20px);
+      color: var(--dark);
+    }
+
+    .bottom-right {
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-align: right;
+      line-height: 1.9;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 500px) {
+      .page { padding: 22px 18px 20px; }
+      .top-right { display: none; }
+      .cards-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <div class="top">
+      <div class="top-left">
+        <span>GRAPHIC</span>
+        <span>UIUX</span>
+        <span>INTERACTIVE</span>
+        <span>BRANDING</span>
+      </div>
+      <div class="top-right">
+        <span>PARSONS SCHOOL OF DESIGN</span>
+        <span>COMMUNICATION DESIGN</span>
+        <span><span class="muted">BEIJING</span> | <span class="muted">CALIFORNIA</span> | NYC</span>
+        <span>DESIGN FOR &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; GOOD</span>
+      </div>
+    </div>
+
+    <div class="center">
+      <div class="ticker-wrap">
+        <div class="ticker">
+          <span>Designer &nbsp;&nbsp;&nbsp; New York City &nbsp;&nbsp;&nbsp; Designer &nbsp;&nbsp;&nbsp; New York City &nbsp;&nbsp;&nbsp; Designer &nbsp;&nbsp;&nbsp; New York City &nbsp;&nbsp;&nbsp;</span>
+          <span>Designer &nbsp;&nbsp;&nbsp; New York City &nbsp;&nbsp;&nbsp; Designer &nbsp;&nbsp;&nbsp; New York City &nbsp;&nbsp;&nbsp; Designer &nbsp;&nbsp;&nbsp; New York City &nbsp;&nbsp;&nbsp;</span>
+        </div>
+      </div>
+      <div class="name-block">
+        <span class="name-main">JO.JO</span>
+      </div>
+    </div>
+
+    <div class="cards-row">
+      <a class="card" href="https://only-attributes-697426.framer.app/projects" target="_blank" rel="noopener">
+        <div class="card-top">
+          <span class="card-label">UX / UI</span>
+          <span class="card-arrow">↗</span>
+        </div>
+        <div>
+          <div class="card-title">PRODUCT DESIGN</div>
+          <div class="card-sub">End-to-end product thinking & interfaces</div>
+        </div>
+      </a>
+
+      <a class="card" href="https://satisfied-stories-365962.framer.app" target="_blank" rel="noopener">
+        <div class="card-top">
+          <span class="card-label">Web · Graphic · Tech</span>
+          <span class="card-arrow">↗</span>
+        </div>
+        <div>
+          <div class="card-title">CREATIVE DESIGN</div>
+          <div class="card-sub">Full spectrum of visual & digital work</div>
+        </div>
+      </a>
+    </div>
+
+    <div class="bottom">
+      <div class="bottom-left">Open to collabs</div>
+      <div class="bottom-right">
+        <div>jojojiang99@gmail.com</div>
+        <div>jojojiang7</div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>
